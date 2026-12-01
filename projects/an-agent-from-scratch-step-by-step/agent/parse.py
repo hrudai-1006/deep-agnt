@@ -12,3 +12,7 @@ def text_of(response):
 
 def tool_uses(response):
     return [block for block in response.get("content", []) if block.get("type") == "tool_use"]
+
+
+def wants_tool(response):
+    return response.get("stop_reason") == "tool_use"
