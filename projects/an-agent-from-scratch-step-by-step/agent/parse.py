@@ -16,3 +16,7 @@ def tool_uses(response):
 
 def wants_tool(response):
     return response.get("stop_reason") == "tool_use"
+
+
+def assistant_message(response):
+    return {"role": "assistant", "content": response.get("content", [])}
